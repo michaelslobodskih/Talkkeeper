@@ -53,6 +53,14 @@ jobs:
         working-directory: frontend
         run: pnpm install --frozen-lockfile
 
+      - name: Point bindgen at Xcode's libclang
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib"
+          ls "$dir/libclang.dylib"
+          echo "LIBCLANG_PATH=$dir" >> "$GITHUB_ENV"
+
       - name: Build llama-helper (Metal)
         shell: bash
         run: |
