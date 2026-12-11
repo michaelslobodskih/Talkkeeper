@@ -22,7 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, macos-15-intel]
+        # "[arm-only]" in the pushed commit message skips the Intel runner.
+        runner: ${{ fromJSON(contains(github.event.head_commit.message, '[arm-only]') && '["macos-26"]' || '["macos-26","macos-15-intel"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 150
     steps:
