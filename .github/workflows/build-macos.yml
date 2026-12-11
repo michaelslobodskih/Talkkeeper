@@ -17,7 +17,7 @@ env:
 
 jobs:
   build-macos:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -41,7 +41,7 @@ jobs:
       - uses: swatinem/rust-cache@49a0bdc70d2e1b713ca9e2869b211fcce03d3c1c # v2
         with:
           workspaces: ". -> target"
-          key: macos-15-aarch64-release
+          key: macos-26-aarch64-release
 
       - name: Install frontend dependencies
         working-directory: frontend
