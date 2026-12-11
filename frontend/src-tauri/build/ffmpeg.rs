@@ -390,6 +390,18 @@ fn sha256_file(path: &std::path::Path) -> Result<String, String> {
 
 /// Verify FFmpeg binary is functional (runs -version successfully)
 fn verify_ffmpeg_binary(path: &std::path::PathBuf) -> bool {
+    // A binary for another architecture cannot run on the build host (e.g. an
+    // Apple Silicon build on an Intel Mac). Its SHA-256 is already pinned and
+    // checked, so trust the hash instead of running it.
+    let host = std::env::var("HOST").unwrap_or_default();
+    let target = std::env::var("TARGET").unwrap_or_default();
+    if !host.is_empty() && host != target {
+        println!(
+            "cargo:warning=ℹ️  Cross build ({} -> {}): FFmpeg not run, SHA-256 already verified",
+            host, target
+        );
+        return true;
+    }
     match std::process::Command::new(path)
         .arg("-version")
         .output()
