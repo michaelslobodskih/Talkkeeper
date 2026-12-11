@@ -68,10 +68,11 @@ jobs:
           set -euo pipefail
           # Local GGUF inference needs no HTTPS; skip llama.cpp's optional OpenSSL.
           CMAKE_DISABLE_FIND_PACKAGE_OpenSSL=TRUE cargo build \
-            --release --package llama-helper --target "$TARGET" --features metal
+            --release --package llama-helper --target "$TARGET" --features metal \
+            --target-dir target-helper
           mkdir -p frontend/src-tauri/binaries
           for name in llama-helper llama-helper-cpu; do
-            cp "target/$TARGET/release/llama-helper" "frontend/src-tauri/binaries/$name-$TARGET"
+            cp "target-helper/$TARGET/release/llama-helper" "frontend/src-tauri/binaries/$name-$TARGET"
             chmod +x "frontend/src-tauri/binaries/$name-$TARGET"
           done
 
